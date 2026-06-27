@@ -52,7 +52,7 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button render={<Link href="#listings" />} size="lg" className="shadow-lg shadow-primary/20">
+            <Button render={<Link href="/#listings" />} size="lg" className="shadow-lg shadow-primary/20">
               Explore listings
               <ArrowRightIcon data-icon="inline-end" />
             </Button>

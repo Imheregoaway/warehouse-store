@@ -11,7 +11,6 @@ import {
   SelectGroup,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select"
 import {
   categoryLabels,
@@ -19,6 +18,22 @@ import {
   type ListingType,
   type WarehouseCategory,
 } from "@/lib/warehouses"
+
+const categoryFilterLabels: Record<WarehouseCategory | "all", string> = {
+  all: "All categories",
+  ...categoryLabels,
+}
+
+const listingTypeLabels: Record<ListingType | "all", string> = {
+  all: "All types",
+  lease: "For Lease",
+  purchase: "For Sale",
+}
+
+const availabilityLabels = {
+  all: "All listings",
+  available: "Available only",
+} as const
 
 export function WarehouseListing() {
   const [query, setQuery] = React.useState("")
@@ -43,14 +58,14 @@ export function WarehouseListing() {
     })
   }, [query, category, listingType, availability])
 
+  const propertyCountLabel = `${filtered.length} ${filtered.length === 1 ? "property" : "properties"} available`
+
   return (
     <div id="listings" className="flex scroll-mt-24 flex-col gap-10">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-heading text-3xl font-bold tracking-tight">Featured listings</h2>
-          <p className="mt-1 text-muted-foreground">
-            {filtered.length} propert{filtered.length === 1 ? "y" : "ies"} available
-          </p>
+          <p className="mt-1 text-muted-foreground">{propertyCountLabel}</p>
         </div>
       </div>
 
@@ -76,7 +91,7 @@ export function WarehouseListing() {
             onValueChange={(value) => setCategory(value as WarehouseCategory | "all")}
           >
             <SelectTrigger className="h-10 w-full border-border/60 bg-background lg:w-44">
-              <SelectValue placeholder="Category" />
+              <span className="truncate">{categoryFilterLabels[category]}</span>
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -95,7 +110,7 @@ export function WarehouseListing() {
             onValueChange={(value) => setListingType(value as ListingType | "all")}
           >
             <SelectTrigger className="h-10 w-full border-border/60 bg-background lg:w-36">
-              <SelectValue placeholder="Type" />
+              <span className="truncate">{listingTypeLabels[listingType]}</span>
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -111,7 +126,7 @@ export function WarehouseListing() {
             onValueChange={(value) => setAvailability(value as "all" | "available")}
           >
             <SelectTrigger className="h-10 w-full border-border/60 bg-background lg:w-40">
-              <SelectValue placeholder="Availability" />
+              <span className="truncate">{availabilityLabels[availability]}</span>
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
